@@ -3,12 +3,10 @@ package com.example.gamer_app
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,28 +26,45 @@ import com.example.gamer_app.ui.theme.GamerAppTheme
 import com.example.gamer_app.ui.theme.GamerRed
 
 @Composable
-fun Store(navController: NavController = rememberNavController(),modifier: Modifier = Modifier) {
+fun Store(
+    navController: NavController = rememberNavController(),
+    modifier: Modifier = Modifier
+) {
+    // 🛒 Dummy product list (you can later replace this with API or ViewModel data)
+    val products = listOf(
+        Product("Resident Evil", "wooooooow", "22", R.drawable.logo_gamer),
+        Product("Call of Duty", "action packed shooter", "45", R.drawable.logo_gamer),
+        Product("Zelda: TOTK", "amazing adventure", "59", R.drawable.logo_gamer),
+        Product("Cyberpunk 2077", "futuristic open world", "35", R.drawable.logo_gamer),
+        Product("Assassin’s Creed", "stealth action classic", "40", R.drawable.logo_gamer),
+        Product("Assassin’s Creed", "stealth action classic", "40", R.drawable.logo_gamer),
+
+        )
+
     Box(
         modifier = modifier
             .fillMaxSize()
             .padding(10.dp)
     ) {
-        // 🛒 Main product list
-        Column(
+        // 🧾 Scrollable product list
+        LazyColumn(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(20.dp),
             modifier = Modifier
                 .fillMaxSize()
-                .padding(bottom = 80.dp) // add bottom space for FAB
+                .padding(bottom = 80.dp) // leave space for FAB
         ) {
-            ProductCard(R.drawable.logo_gamer, "Resident Evil", "wooooooow", "22")
-            ProductCard(R.drawable.logo_gamer, "Resident Evil", "wooooooow", "22")
-            ProductCard(R.drawable.logo_gamer, "Resident Evil", "wooooooow", "22")
-            ProductCard(R.drawable.logo_gamer, "Resident Evil", "wooooooow", "22")
-            ProductCard(R.drawable.logo_gamer, "Resident Evil", "wooooooow", "22")
+            items(products) { product ->
+                ProductCard(
+                    image = product.imageRes,
+                    title = product.title,
+                    subtitle = product.subtitle,
+                    price = product.price
+                )
+            }
         }
 
-        // ➕ Floating Action Button (bottom-right corner)
+        // ➕ Floating Action Button
         FloatingActionButton(
             onClick = { /* handle button click */ },
             containerColor = GamerRed,
@@ -59,7 +74,7 @@ fun Store(navController: NavController = rememberNavController(),modifier: Modif
                 .padding(16.dp)
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.logo_gamer), // change to add icon if needed
+                painter = painterResource(id = R.drawable.logo_gamer), // replace with add icon if available
                 contentDescription = "Add Product",
                 modifier = Modifier.size(24.dp)
             )
@@ -89,7 +104,7 @@ fun ProductCard(
                 .fillMaxSize()
                 .padding(12.dp)
         ) {
-            // Left: Product image
+            // Product image
             Image(
                 painter = painterResource(id = image),
                 contentDescription = null,
@@ -102,7 +117,7 @@ fun ProductCard(
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            // Right: Text and icon
+            // Product details
             Row(
                 modifier = Modifier
                     .weight(2f)
@@ -149,9 +164,9 @@ fun ProductCard(
                     )
                 }
 
-                // Bookmark or favorite icon
+                // Favorite/bookmark icon
                 Icon(
-                    painter = painterResource(id = R.drawable.logo_gamer), // change to bookmark icon
+                    painter = painterResource(id = R.drawable.logo_gamer), // replace with a favorite icon
                     contentDescription = "Bookmark",
                     tint = Color(0xFFE91E63),
                     modifier = Modifier
@@ -164,6 +179,14 @@ fun ProductCard(
         }
     }
 }
+
+// ✅ Data class for cleaner product handling
+data class Product(
+    val title: String,
+    val subtitle: String,
+    val price: String,
+    val imageRes: Int
+)
 
 @Preview(showBackground = true)
 @Composable

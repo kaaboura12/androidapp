@@ -46,26 +46,53 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            var showTopBar by remember { mutableStateOf(false) }
+            var showTopBar by remember { mutableStateOf(false) } // static state
             val navController = rememberNavController()
+
             GamerAppTheme {
-                Scaffold(topBar = {
-                    if(showTopBar)
-                        CustomTopBar(navController)
-                }, bottomBar = {
-                    CustomNavBar(navController)
-                },modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(
+                    topBar = { if (showTopBar) CustomTopBar(navController) },
+                    bottomBar = { CustomNavBar(navController) },
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
 
                     NavHost(navController = navController, startDestination = "Splashscreen") {
-                        composable("Splashscreen") { SplashScreen1(navController) }
-                        composable("Signin") { Signin(navController) }
-                        composable("Signup") { Signup(navController) }
-                        composable("ResetPassword") { RessetPassword(navController) }
-                        composable("ValidatorScreen") { ValidationScreen(navController) }
-                        composable("ForgotPassword") { ForgetPassword(navController) }
-                        composable("News") { News(navController) }
-                        composable("Store") { Store(navController) }
-                        composable("Profile") { Profil(navController) }
+                        composable("Splashscreen") {
+                            showTopBar = false
+                            SplashScreen1(navController)
+                        }
+                        composable("Signin") {
+                            showTopBar = false
+                            Signin(navController)
+                        }
+                        composable("Signup") {
+                            showTopBar = false
+                            Signup(navController)
+                        }
+                        composable("ResetPassword") {
+                            showTopBar = false
+                            RessetPassword(navController)
+                        }
+                        composable("ValidatorScreen") {
+                            showTopBar = false
+                            ValidationScreen(navController)
+                        }
+                        composable("ForgotPassword") {
+                            showTopBar = false
+                            ForgetPassword(navController)
+                        }
+                        composable("News") {
+                            showTopBar = true  // show top bar on this page
+                            News(navController)
+                        }
+                        composable("Store") {
+                            showTopBar = true  // show top bar on this page
+                            Store(navController)
+                        }
+                        composable("Profile") {
+                            showTopBar = true  // show top bar on this page
+                            Profil(navController)
+                        }
                     }
 
                 }

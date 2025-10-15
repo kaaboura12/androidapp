@@ -2,7 +2,6 @@ package com.example.gamer_app
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -16,9 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -26,26 +23,28 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.gamer_app.ui.theme.GamerAppTheme
 
-data class Product(
+// Renamed class to avoid redeclaration
+data class ProfileProduct(
     val image: Int,
     val title: String,
     val subtitle: String,
     val price: String
 )
 
-
 @Composable
-fun Profil(navController: NavController = rememberNavController(),modifier: Modifier = Modifier) {
-    // Sample bookmarked products
+fun Profil(
+    navController: NavController = rememberNavController(),
+    modifier: Modifier = Modifier
+) {
     val bookmarkedProducts = listOf(
-        Product(
-            image = R.drawable.logo_gamer, // Replace with actual game image
+        ProfileProduct(
+            image = R.drawable.logo_gamer,
             title = "Red Dead Redemption 2",
             subtitle = "PS4 Games",
             price = "70.0"
         ),
-        Product(
-            image = R.drawable.logo_gamer, // Replace with actual game image
+        ProfileProduct(
+            image = R.drawable.logo_gamer,
             title = "Grand Theft Auto 5",
             subtitle = "PS4 Games",
             price = "59.99"
@@ -56,17 +55,15 @@ fun Profil(navController: NavController = rememberNavController(),modifier: Modi
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+            .padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Profile Header
+        /** --- Profile Header --- **/
         item {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                modifier = Modifier.fillMaxWidth()
             ) {
-                // Profile Image
                 Image(
                     painter = painterResource(id = R.drawable.logo_gamer),
                     contentDescription = "Profile Picture",
@@ -77,66 +74,49 @@ fun Profil(navController: NavController = rememberNavController(),modifier: Modi
                     contentScale = ContentScale.Crop
                 )
 
-                // Full Name
+                Spacer(modifier = Modifier.height(12.dp))
+
                 Text(
-                    text = "FullName",
-                    style = TextStyle(
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.Black
-                    )
+                    text = "Full Name",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold
                 )
 
-                // Email
                 Text(
-                    text = "Email",
-                    style = TextStyle(
-                        fontSize = 14.sp,
-                        color = Color.Gray
-                    )
+                    text = "email@example.com",
+                    fontSize = 14.sp,
+                    color = Color.Gray
                 )
 
-                // Edit Profile Button
+                Spacer(modifier = Modifier.height(12.dp))
+
                 Button(
-                    onClick = { /* Handle edit profile */ },
+                    onClick = { /* TODO: Edit profile */ },
                     modifier = Modifier
-                        .fillMaxWidth()
+                        .fillMaxWidth(0.6f)
                         .height(48.dp),
+                    shape = RoundedCornerShape(24.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFFE91E63)
-                    ),
-                    shape = RoundedCornerShape(24.dp)
-                ) {
-                    Text(
-                        text = "Edit Profile",
-                        style = TextStyle(
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
-                        )
                     )
+                ) {
+                    Text("Edit Profile", color = Color.White, fontWeight = FontWeight.Bold)
                 }
-
-                Spacer(modifier = Modifier.height(8.dp))
             }
         }
 
-        // Bookmarks Section
+        /** --- Bookmarks Title --- **/
         item {
             Text(
                 text = "Bookmarks",
-                style = TextStyle(
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 8.dp)
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.Black,
+                modifier = Modifier.padding(top = 8.dp)
             )
         }
 
-        // Bookmarked Products
+        /** --- Bookmarked Products List --- **/
         items(bookmarkedProducts) { product ->
             ProductCard(
                 image = product.image,
@@ -144,6 +124,11 @@ fun Profil(navController: NavController = rememberNavController(),modifier: Modi
                 subtitle = product.subtitle,
                 price = product.price
             )
+        }
+
+        /** --- Add Bottom Padding so the last item isn't hidden --- **/
+        item {
+            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }
